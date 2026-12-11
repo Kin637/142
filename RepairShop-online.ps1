@@ -1,7 +1,7 @@
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing, Microsoft.VisualBasic
 [Windows.Forms.Application]::EnableVisualStyles()
 
-$ShopPassword = "CHANGE-ME"   # เปลี่ยนรหัสตรงนี้
+$ShopPassword = "s"   # เปลี่ยนรหัสตรงนี้
 $QrPath = "https://raw.githubusercontent.com/USERNAME/REPO/main/qr.png"   # แก้เป็นลิงก์รูป QR ของร้าน
 
 function Ask($text) { [Windows.Forms.MessageBox]::Show($text, "ร้านซ่อมคอม", "YesNo", "Question") -eq "Yes" }
