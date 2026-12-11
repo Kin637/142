@@ -8,10 +8,12 @@ $ShopName     = "ศูนย์ตรวจเช็กและซ่อมบ
 $ShopPhone    = "โทร. 08x-xxx-xxxx"
 $ShopPassword = "s"   # เปลี่ยนรหัสร้านตรงนี้
 $QrPath       = "https://raw.githubusercontent.com/USERNAME/REPO/main/qr.png" # ลิงก์รูป QR หรือพาธไฟล์ในเครื่อง เช่น C:\Shop\qr.png
-$DataDir      = Join-Path $PSScriptRoot "ShopRecords"
-if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { $DataDir = "C:\RepairShopRecords" }
+
+$BaseRoot = if (-not [string]::IsNullOrWhiteSpace($PSScriptRoot)) { $PSScriptRoot } else { $PWD.Path }
+if ([string]::IsNullOrWhiteSpace($BaseRoot)) { $BaseRoot = $env:TEMP }
+$DataDir    = Join-Path -Path $BaseRoot -ChildPath "ShopRecords"
 if (-not (Test-Path -LiteralPath $DataDir)) { New-Item -Path $DataDir -ItemType Directory -Force | Out-Null }
-$HistoryCsv   = Join-Path $DataDir "jobs_history.csv"
+$HistoryCsv = Join-Path -Path $DataDir -ChildPath "jobs_history.csv"
 # ========================================================
 
 # โทนสี UI
@@ -439,7 +441,7 @@ $ShopPhone
 ค่าบริการ    : $($amt.ToString('N2')) บาท
 ==================================================
 "@
-    $recFile = Join-Path $DataDir "$jobId.txt"
+    $recFile = Join-Path -Path $DataDir -ChildPath "$jobId.txt"
     $recText | Out-File -FilePath $recFile -Encoding UTF8
 
     $row = [PSCustomObject]@{
